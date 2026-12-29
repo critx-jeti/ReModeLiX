@@ -1,0 +1,45 @@
+#!/bin/bash
+# Bootstrap the build only. Model downloads and checks live in the Rust CLI.
+set -euo pipefail
+
+if [[ $(uname -s) != Darwin || $(uname -m) != arm64 ]]; then
+    echo 'ReModeLiX needs an Apple silicon Mac. Run Terminal natively, not under Rosetta.' >&2
+    exit 1
+fi
+
+install=false
+if [[ ${1:-} == --install-tools ]]; then
+    install=true
+    shift
+fi
+
+if ! xcodebuild -version >/dev/null 2>&1; then
+    echo 'Install and open Xcode from https://developer.apple.com/xcode/ and select it in Settings > Locations > Command Line Tools.' >&2
+    exit 1
+fi
+
+missing=()
+if ! command -v cargo >/dev/null || ! command -v rustc >/dev/null; then
+    missing+=(rust)
+fi
+if ! command -v cmake >/dev/null; then
+    missing+=(cmake)
+fi
+if (( ${#missing[@]} )); then
+    if ! $install || ! command -v brew >/dev/null; then
+        echo "Missing build tools. With Homebrew: brew install ${missing[*]}" >&2
+        echo 'Then rerun ./setup, or use ./setup --install-tools to install missing tools with Homebrew.' >&2
+        exit 1
+    fi
+    brew install "${missing[@]}" >&2
+fi
+
+if ! xcrun -sdk macosx metal --version >/dev/null 2>&1; then
+    if ! $install; then
+        echo 'Missing Metal compiler. Run xcodebuild -downloadComponent MetalToolchain or ./setup --install-tools.' >&2
+        exit 1
+    fi
+    xcodebuild -downloadComponent MetalToolchain >&2
+fi
+
+exec cargo run --release --locked --manifest-path "$(dirname "$0")/Cargo.toml" --bin ReModeLiX -- setup "$@"

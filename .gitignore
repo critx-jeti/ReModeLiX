@@ -1,0 +1,25 @@
+/target/
+/out/
+.DS_Store
+*.swp
+
+# Local checkpoints, adapters, traces and sweep results
+/models/
+*.safetensors
+*.remodelix-part
+.remodelix-setup.lock
+*.sqlite3
+*.sqlite3-shm
+*.sqlite3-wal
+ranking.jsonl
+writer.lock
+
+# Working images
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[wW][eE][bB][pP]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[bB][mM][pP]
+*.[hH][eE][iI][cC]

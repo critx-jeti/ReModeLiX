@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">ReModeLiX — Strip loom</title>
+  <desc id="desc">Five strips of a green moonlit sky pass through a silver rotary cutter and come out as one violet lake scene.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0c244e"/><stop offset=".55" stop-color="#116d83"/><stop offset="1" stop-color="#57f6c0"/>
+    </linearGradient>
+    <linearGradient id="silk" x1=".04" y1=".65" x2=".98" y2=".18">
+      <stop stop-color="#1399af"/><stop offset=".43" stop-color="#69ffd5"/><stop offset=".72" stop-color="#ddffaf"/><stop offset="1" stop-color="#58effd"/>
+    </linearGradient>
+    <linearGradient id="water" x2="0" y2="1">
+      <stop stop-color="#5042a2"/><stop offset=".44" stop-color="#a577ec"/><stop offset=".69" stop-color="#ff96ab"/><stop offset="1" stop-color="#ffdb89"/>
+    </linearGradient>
+    <linearGradient id="silver" x2=".98" y2=".15">
+      <stop stop-color="#778ea4"/><stop offset=".14" stop-color="#dce7f0"/><stop offset=".31" stop-color="#fff"/><stop offset=".55" stop-color="#91a9be"/><stop offset=".8" stop-color="#f1fbff"/><stop offset="1" stop-color="#90a6c1"/>
+    </linearGradient>
+    <linearGradient id="blade" x1=".17" y1=".04" x2=".71" y2=".97">
+      <stop stop-color="#fff"/><stop offset=".42" stop-color="#c6d6e7"/><stop offset=".49" stop-color="#6c859e"/><stop offset=".53" stop-color="#f5fdff"/><stop offset=".91" stop-color="#b5c5d6"/><stop offset="1" stop-color="#eefaff"/>
+    </linearGradient>
+    <path id="ribbons" d="M68 118Q68 108 78 108H134V309H68ZM145 67Q145 57 155 57H211V309H145ZM222 30Q222 20 232 20H278Q288 20 288 30V309H222ZM299 79H355Q365 79 365 89V309H299ZM376 47H432Q442 47 442 57V309H376Z"/>
+    <clipPath id="cuts"><use xlink:href="#ribbons"/></clipPath>
+    <clipPath id="lake"><path d="M85 301 424 224V438Q424 446 416 446H93Q85 446 85 438Z"/></clipPath>
+  </defs>
+  <g stroke="#111c34" stroke-linejoin="round">
+    <use xlink:href="#ribbons" fill="url(#sky)" stroke-width="12"/>
+    <g clip-path="url(#cuts)" stroke="none">
+      <circle cx="211" cy="137" r="53" fill="#fffee0"/>
+      <path d="M48 206Q110 135 205 177T387 101L449 61V154Q387 109 335 192T207 198Q116 142 44 251Z" fill="url(#silk)"/>
+      <path d="M51 250 129 192 171 211 215 174 290 232 352 169 464 206V329H50Z" fill="#167888"/>
+      <path d="M48 239 138 268 266 199 322 224 414 146 463 169V321H48Z" fill="#123e5c"/>
+    </g>
+    <use xlink:href="#ribbons" fill="none" stroke-width="8"/>
+    <path d="M62 294 448 188V451Q448 478 421 478H89Q62 478 62 451Z" fill="#f2f6ff" stroke-width="12"/>
+    <g clip-path="url(#lake)" stroke="none">
+      <path d="M80 203H436V389H80Z" fill="url(#water)"/>
+      <circle cx="297" cy="332" r="43" fill="#fff1b0"/>
+      <path d="M55 335 157 307 216 344 253 327 312 360 392 277 451 303V384H55Z" fill="#844993"/>
+      <path d="m63 354 64-34 51 24 30-10 77 41 83-50 67-19v86H63Z" fill="#482c71"/>
+      <path d="M62 368H441V459H62Z" fill="#ae74cf"/>
+      <path d="m215 368 167 1-51 9-74 1 98 7-68 5 41 5-44 4 25 6-84-5 38-11-55-6 69-7Z" fill="#ffc19c"/>
+      <path d="M53 350 248 383 120 389 253 405 86 425ZM454 337 370 385 428 383 380 402 326 404 289 432 214 447H442Z" fill="#231f51"/>
+      <path d="M59 379 301 441 382 415 441 415V463H59Z" fill="#151c37"/>
+    </g>
+    <g transform="rotate(-13 256 254)">
+      <rect x="22" y="217" width="468" height="77" rx="19" fill="#61788f" stroke-width="12"/>
+      <rect x="22" y="208" width="468" height="62" rx="18" fill="url(#silver)" stroke-width="10"/>
+      <path d="M43 219H464" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M49 246H463" stroke-width="13" stroke-linecap="round"/>
+      <path d="M50 246H335" stroke="#4effde" stroke-width="5" stroke-linecap="round"/>
+      <path d="M57 281H445" stroke="#d7f0fe" stroke-width="4"/>
+      <circle cx="340" cy="245" r="73" fill="url(#blade)" stroke-width="11"/>
+      <circle cx="340" cy="245" r="59" fill="none" stroke="#647d95" stroke-width="3"/>
+      <circle cx="340" cy="245" r="39" fill="#273953" stroke-width="9"/>
+      <circle cx="340" cy="245" r="21" fill="#68ffdb" stroke-width="7"/>
+      <path d="m329 241 10-9 10 5" fill="none" stroke="#f1fffe" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

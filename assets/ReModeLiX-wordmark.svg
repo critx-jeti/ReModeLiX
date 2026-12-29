@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1136" height="228" viewBox="0 0 1136 228" role="img" aria-labelledby="title desc">
+  <title id="title">ReModeLiX</title>
+  <desc id="desc">A calligraphic signature with an orange R, polished silver M, L and X, and flowing graphite lowercase letters.</desc>
+  <defs>
+    <linearGradient id="beam" x1=".2" y1=".07" x2=".47" y2=".9">
+      <stop stop-color="#e45a0c"/><stop offset=".26" stop-color="#ffb641"/>
+      <stop offset=".49" stop-color="#ff922e"/><stop offset=".77" stop-color="#e45a0c"/><stop offset="1" stop-color="#ff922e"/>
+    </linearGradient>
+    <linearGradient id="titanium" x1=".45" y1=".03" x2=".61" y2="1">
+      <stop stop-color="#8d9dab"/><stop offset=".24" stop-color="#e4ecf1"/>
+      <stop offset=".48" stop-color="#b9c9d2"/><stop offset=".49" stop-color="#92a5b3"/>
+      <stop offset=".86" stop-color="#d0dce3"/><stop offset="1" stop-color="#8495a4"/>
+    </linearGradient>
+    <path id="e" fill-rule="evenodd" d="M26 139C23 163 56 162 112 112C93 149 55 175 25 175C-1 175-7 152 6 127C20 99 53 77 76 81C102 86 94 119 26 139ZM29 128C51 120 72 103 70 95C67 85 40 104 29 128Z"/>
+  </defs>
+  <g id="rust">
+    <path fill="url(#beam)" stroke="#c45a16" stroke-width="2" stroke-linejoin="round" d="M16 93C36 40 104 10 158 17C214 24 198 88 104 107C134 119 132 164 177 183C203 194 233 194 276 181C227 211 167 214 135 188C108 166 108 129 84 114L62 157 39 178 59 141 31 178 19 183 94 55 128 43 96 97C127 92 154 79 165 60C187 23 137 26 109 34C74 44 44 64 16 93Z"/>
+    <path fill="#fffce4" d="M27 76C64 26 161 1 184 35C152 9 74 34 27 76ZM96 57 122 47 102 62 39 156Z"/>
+    <path fill="#ffd570" d="M88 110C124 120 120 189 199 198C122 195 113 124 88 110Z"/>
+    <path fill="#bf5310" d="M106 100C160 82 185 50 165 37C194 45 166 88 106 100Z"/>
+  </g>
+  <g fill="#707b84" fill-rule="evenodd">
+    <use xlink:href="#e" x="164"/>
+    <path d="M522 80C553 78 559 103 542 132C525 161 493 181 468 173C444 165 446 134 468 109C482 91 502 81 522 80ZM519 94C498 97 475 131 475 150C475 169 504 158 521 129C534 107 533 92 519 94Z"/>
+    <path d="M509 101C524 116 551 113 578 96C557 123 523 130 508 114Z"/>
+    <path d="M638 91C654 59 676 27 709 17C684 55 635 142 645 151C652 157 674 138 694 120C676 152 653 175 632 175Q612 175 618 150C584 187 551 181 551 151C551 117 583 85 613 81Q630 79 638 91ZM628 107C634 80 591 101 578 139C565 179 620 141 628 107Z"/>
+    <use xlink:href="#e" x="666"/>
+    <path d="M844 135Q866 86 900 79C869 132 863 154 878 151C891 149 910 132 929 113C911 149 883 171 861 170C843 170 835 156 844 135ZM885 68 903 39 926 35 907 64Z"/>
+  </g>
+  <g id="mlx" fill="url(#titanium)" stroke="#526574" stroke-width="2.4" stroke-linejoin="round" fill-rule="evenodd">
+    <path d="M242 177C275 151 282 82 317 43Q332 27 351 23C354 48 347 95 339 124C369 84 422 32 467 18C436 67 403 134 414 148C421 157 441 147 469 121C454 149 422 179 400 174C366 167 398 96 421 63C381 95 346 149 335 168L306 176C319 130 329 89 327 60C306 79 302 145 277 165Q260 177 242 177Z"/>
+    <path d="M741 178C763 159 781 122 796 93C818 51 846 16 874 17C912 18 880 86 811 117C805 130 795 143 782 152C821 144 866 190 940 170C905 201 855 205 814 185C785 171 769 163 741 178ZM818 102C848 82 884 38 871 32C859 26 838 63 818 102Z"/>
+    <path d="M926 58Q968 2 996 55L1009 82 990 103C974 64 965 43 926 58ZM1006 137 1026 113Q1052 167 1109 143C1071 190 1035 186 1006 137Z"/>
+    <path d="M905 188C947 151 1006 68 1051 39Q1074 22 1118 15L1085 40 1053 55 1072 51 979 153Q952 183 905 188Z"/>
+  </g>
+  <g fill="#f7fcff">
+    <path d="M258 168C292 122 293 48 346 28C301 53 294 142 258 168ZM337 134C374 77 431 35 456 25C428 40 380 81 337 134ZM393 155Q390 133 417 85Q397 128 393 155Z"/>
+    <path d="M764 157C798 105 815 35 870 21C825 40 807 111 764 157ZM790 155C827 151 862 194 931 175C871 199 830 163 790 155Z"/>
+    <path d="M935 51Q977 6 1004 80L994 69Q972 28 935 51ZM1012 136 1025 121Q1051 167 1095 151Q1050 174 1023 131ZM919 181C977 123 1033 31 1107 20L1060 40C1019 71 973 148 919 181Z"/>
+  </g>
+</svg>

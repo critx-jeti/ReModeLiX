@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">ReModeLiX</title>
+  <desc id="desc">A silver machine takes in a daylight mountain photograph and prints a new sunset view of the same peaks beside a winding river.</desc>
+  <defs>
+    <linearGradient id="lid" x2="0" y2="1">
+      <stop stop-color="#f9fcff"/><stop offset=".42" stop-color="#ccd5e0"/>
+      <stop offset=".92" stop-color="#8d9bac"/><stop offset="1" stop-color="#eef5fd"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#f9fcff"/><stop offset=".16" stop-color="#b5bfca"/>
+      <stop offset=".68" stop-color="#8998a9"/><stop offset="1" stop-color="#546172"/>
+    </linearGradient>
+    <linearGradient id="aluminium" x1="0" y1=".2" x2="1" y2=".36">
+      <stop stop-color="#9baab9"/><stop offset=".05" stop-color="#d7dee6"/>
+      <stop offset=".19" stop-color="#f4f7fa"/><stop offset=".44" stop-color="#c6d0dc"/>
+      <stop offset=".8" stop-color="#e9eef3"/><stop offset=".95" stop-color="#b9c5d2"/>
+      <stop offset="1" stop-color="#8c9aaa"/>
+    </linearGradient>
+    <linearGradient id="bezel" x1=".23" y1="0" x2=".79" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".19" stop-color="#c2cdda"/>
+      <stop offset=".48" stop-color="#697788"/><stop offset=".54" stop-color="#f7ffff"/>
+      <stop offset=".75" stop-color="#b9c5d2"/><stop offset="1" stop-color="#718297"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#394c63"/><stop offset=".55" stop-color="#142538"/><stop offset="1" stop-color="#091727"/>
+    </linearGradient>
+    <linearGradient id="morning" x2="0" y2="1">
+      <stop stop-color="#138cb6"/><stop offset=".58" stop-color="#51d9de"/><stop offset="1" stop-color="#f0ffde"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#902c72"/><stop offset=".23" stop-color="#f96063"/>
+      <stop offset=".6" stop-color="#ffb84c"/><stop offset="1" stop-color="#ffe798"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".05" y2="1">
+      <stop stop-color="#566679"/><stop offset=".13" stop-color="#d4dfe8"/>
+      <stop offset=".35" stop-color="#ffffff"/><stop offset=".76" stop-color="#f3f5f8"/><stop offset="1" stop-color="#ced8e2"/>
+    </linearGradient>
+    <linearGradient id="lip" x2="0" y2="1">
+      <stop stop-color="#081525" stop-opacity=".87"/><stop offset="1" stop-color="#081525" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="contact">
+      <stop stop-color="#122135" stop-opacity=".36"/><stop offset="1" stop-color="#122135" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="feed"><path d="M68 4H444V144H68Z"/></clipPath>
+    <clipPath id="scene"><path d="M130 326H381C381 369 396 415 415 454L139 474C122 423 127 371 130 326Z"/></clipPath>
+  </defs>
+
+  <ellipse cx="256" cy="393" rx="240" ry="34" fill="url(#contact)"/>
+  <g stroke="#182536" stroke-width="7" stroke-linejoin="round">
+    <rect x="72" y="352" width="368" height="39" rx="17" fill="#344152"/>
+    <path d="M36 193Q36 175 47 157L67 126Q81 106 108 106H404Q431 106 445 126L465 157Q476 175 476 193V337Q476 377 436 377H76Q36 377 36 337Z" fill="url(#lid)"/>
+  </g>
+  <path d="M61 151L77 128Q86 114 106 114H406Q426 114 435 128L451 151" fill="none" stroke="#fff" stroke-width="4"/>
+  <path d="M84 146L92 134H420L428 146Z" fill="#0e1929" stroke="#526073" stroke-width="5" stroke-linejoin="round"/>
+
+  <!-- The incoming print is held behind the top roller. -->
+  <g clip-path="url(#feed)">
+    <g transform="rotate(-6 256 141)">
+      <rect x="114" y="25" width="284" height="170" rx="12" fill="#fff" stroke="#1c2b3e" stroke-width="7"/>
+      <path d="M129 40H383V173H129Z" fill="url(#morning)"/>
+      <circle cx="184" cy="79" r="24" fill="#fff5b9"/>
+      <path d="M129 106L154 88L211 136L248 105L268 144L337 78L383 112V177H129Z" fill="#319aab"/>
+      <path d="M170 151L238 90L249 95L279 62L356 150Z" fill="#156682"/>
+      <path d="M218 108L238 90L249 95L279 62L314 102L283 87L274 102L261 93L249 110L238 100Z" fill="#f1fffb"/>
+      <path d="M129 125Q168 116 217 135T312 137L355 111L383 120V175H129Z" fill="#0a435c"/>
+    </g>
+  </g>
+  <path d="M89 144H423" stroke="#223147" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Machined front panel and recessed reversing wheel. -->
+  <rect x="36" y="150" width="440" height="227" rx="43" fill="url(#rim)" stroke="#182536" stroke-width="7"/>
+  <rect x="42" y="155" width="428" height="200" rx="37" fill="url(#aluminium)"/>
+  <path d="M44 195Q44 158 81 158H431Q468 158 468 195" stroke="#fff" stroke-width="5" fill="none"/>
+  <path d="M46 323Q50 355 85 355H427Q462 355 466 323" stroke="#f8fbff" stroke-width="3" opacity=".8" fill="none"/>
+  <path d="M83 368H429" stroke="#3d4c60" stroke-width="3" opacity=".65" stroke-linecap="round"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M91 214V249M112 214V249M133 214V249" stroke="#fff" stroke-width="11"/>
+    <path d="M91 211V246M112 211V246M133 211V246" stroke="#39495b" stroke-width="10"/>
+    <path d="M91 211V242M112 211V242M133 211V242" stroke="#172638" stroke-width="5"/>
+    <path d="M381 231H420" stroke="#f7fbff" stroke-width="26"/>
+    <path d="M381 228H420" stroke="#263449" stroke-width="25"/>
+    <path d="M381 228H401" stroke="#49e6ce" stroke-width="13"/>
+  </g>
+  <ellipse cx="256" cy="236" rx="89" ry="78" fill="url(#contact)"/>
+  <circle cx="256" cy="226" r="69" fill="url(#bezel)" stroke="#465568" stroke-width="4"/>
+  <circle cx="256" cy="226" r="57" fill="url(#enamel)" stroke="#111d2c" stroke-width="5"/>
+  <g transform="translate(256 226)" stroke-linejoin="round" stroke-width="3">
+    <path d="M-42 4A42 42 0 0 1 32-27L42-36L44-7L15-9L23-17A28 28 0 0 0-28 4Z" fill="#60efe0" stroke="#60efe0"/>
+    <path d="M-42 4A42 42 0 0 1 32-27L42-36L44-7L15-9L23-17A28 28 0 0 0-28 4Z" transform="rotate(180)" fill="#ff9a54" stroke="#ff9a54"/>
+  </g>
+
+  <!-- A second, curled print emerges from the lower slot. -->
+  <rect x="77" y="301" width="358" height="43" rx="17" fill="#f4faff"/>
+  <rect x="77" y="298" width="358" height="43" rx="17" fill="#455368"/>
+  <rect x="82" y="304" width="348" height="34" rx="13" fill="#0f1929"/>
+  <path d="M102 327H410" stroke="#3a485a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M116 321H395C395 375 415 426 437 470Q443 483 428 484L143 504Q129 505 125 492C104 432 113 375 116 321Z" fill="url(#paper)" stroke="#19283a" stroke-width="7" stroke-linejoin="round"/>
+  <g clip-path="url(#scene)">
+    <path d="M111 320H427V481H111Z" fill="url(#dusk)"/>
+    <circle cx="331" cy="384" r="33" fill="#fff3ae"/>
+    <path d="M110 407L165 370L196 397L216 385L280 412L350 379L391 389L420 370V491H110Z" fill="#c94c60"/>
+    <path d="M123 432L191 381L204 386L236 349L308 414L333 403L352 419L420 390V484H123Z" fill="#683962"/>
+    <path d="M173 395L191 381L204 386L236 349L272 382L244 373L233 388L222 379L205 400L193 391Z" fill="#ffc889"/>
+    <path d="M113 409Q159 408 204 424Q243 437 286 420L383 394L421 409V488H113Z" fill="#372950"/>
+    <path d="M307 417Q204 429 282 436C347 442 234 439 173 477L271 471C279 450 389 448 312 433Q251 428 316 417Z" fill="#ff9458"/>
+    <path d="M307 417Q204 429 282 436C347 442 234 439 173 477L197 475C236 447 358 444 287 435Q220 429 313 417Z" fill="#ffe6a3"/>
+    <path d="M121 435L153 424L197 440L220 448L134 470ZM325 467L354 439L401 414L428 423V469Z" fill="#1f2444"/>
+  </g>
+  <path d="M119 324H392L395 358H118Z" fill="url(#lip)"/>
+</svg>
