@@ -22,7 +22,7 @@ const FFN: i32 = 12_288;
 const THETA: f32 = 5_000_000.0;
 const EPS: f32 = 1e-6;
 const SYSTEM: &str = "<|im_start|>system\nComprehend and analyze the provided prompt.<|im_end|>\n";
-const MAX_PROMPT_BYTES: usize = 64 * 1024;
+pub(crate) const MAX_PROMPT_BYTES: usize = 64 * 1024;
 const MAX_TOKENS: usize = 2048; // MFLUX's Qwen21 tokenizer limit, including the template.
 
 fn format_prompt(prompt: &str, pre_norm: bool) -> Result<String> {

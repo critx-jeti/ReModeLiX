@@ -88,6 +88,17 @@ pub(crate) struct Weights {
 }
 
 impl Weights {
+    pub(crate) fn caption(path: &Path) -> Result<Self> {
+        Ok(Self {
+            tensors: Array::load_safetensors(path)
+                .with_context(|| format!("loading caption weights {}", path.display()))?,
+            precision: Precision::Stored,
+            mflux: false,
+            lightning: HashMap::new(),
+            merge: None,
+        })
+    }
+
     pub(crate) fn load(source: &Component, precision: Precision) -> Result<Self> {
         let mut tensors = HashMap::new();
         let component = source.name;

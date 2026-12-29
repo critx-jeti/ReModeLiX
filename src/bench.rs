@@ -14,6 +14,7 @@ use rayon::prelude::*;
 use serde_json::json;
 
 use crate::{
+    caption,
     engine::{Engine, elapsed},
     files, metrics,
     params::{Model, ModelArgs},
@@ -50,6 +51,8 @@ pub(crate) struct Args {
     plan: bool,
     #[command(flatten)]
     model: ModelArgs,
+    #[command(flatten)]
+    caption: caption::Options,
 }
 
 fn fingerprint(model: &Model) -> Result<BTreeMap<String, String>> {
@@ -86,7 +89,7 @@ fn fingerprint(model: &Model) -> Result<BTreeMap<String, String>> {
 
 pub(crate) fn run(args: Args, workers: usize, ui: Output) -> Result<()> {
     let t = Instant::now();
-    let plan = if let Some(grid) = &args.grid {
+    let mut plan = if let Some(grid) = &args.grid {
         ensure!(
             grid.metadata()?.len() <= 4 * 1024 * 1024,
             "grid exceeds 4 MiB"
@@ -95,22 +98,27 @@ pub(crate) fn run(args: Args, workers: usize, ui: Output) -> Result<()> {
     } else {
         Plan::preset(args.preset, args.resolution, args.prompt)?
     };
+    if args.caption.requested()? {
+        plan.check_caption()?;
+    }
     let (adapter, merged) = plan.adapter(args.model.merge_lightning)?;
     let original = files::load(&args.input)?;
     metrics::Reference::new(&original)?;
-    let unique = plan.generations.len() * plan.recipes.len();
+    let (generations, recipes, requested) =
+        (plan.generations.len(), plan.recipes.len(), plan.requested);
+    let unique = generations * recipes;
     let summary = || {
-        json!({"requested": plan.requested, "generations": plan.generations.len(),
-        "recipes": plan.recipes.len(), "results": unique})
+        json!({"requested": requested, "generations": generations,
+        "recipes": recipes, "results": unique})
     };
     let print_grid = || {
         println!(
             "  Grid        {} × {}  ·  {}",
-            count(plan.generations.len(), "image"),
-            count(plan.recipes.len(), "recipe"),
+            count(generations, "image"),
+            count(recipes, "recipe"),
             count(unique, "unique result")
         );
-        println!("  Requested   {}", count(plan.requested, "combination"));
+        println!("  Requested   {}", count(requested, "combination"));
     };
     if args.plan {
         if ui.json {
@@ -123,6 +131,12 @@ pub(crate) fn run(args: Args, workers: usize, ui: Output) -> Result<()> {
     }
     let model = args.model.resolve(&plan.generations)?;
     let progress = ui.progress("Checking model and input")?;
+    let input_id = files::image_id(&original);
+    let caption = args.caption.resolve(&original, &input_id, &progress)?;
+    if let Some(caption) = &caption {
+        plan.apply_caption(&caption.text)?;
+        progress.stage("Checking model and input");
+    }
     let keep = args.grid.is_none() || args.keep_images;
     let out = args.out.unwrap_or_else(|| {
         if args.grid.is_some() {
@@ -141,7 +155,6 @@ pub(crate) fn run(args: Args, workers: usize, ui: Output) -> Result<()> {
         .open(dir.join("writer.lock"))?;
     lock.try_lock()
         .with_context(|| format!("another writer has locked {}", dir.display()))?;
-    let input_id = files::image_id(&original);
     let adapter_hash = model.adapter.as_deref().map(files::hash_file).transpose()?;
     let base = json!({
         "weights_blake3": fingerprint(&model)?, "precision": model.precision,
@@ -218,14 +231,18 @@ pub(crate) fn run(args: Args, workers: usize, ui: Output) -> Result<()> {
     drop(progress);
     let ranking = dir.join("ranking.jsonl");
     if ui.json {
-        println!(
-            "{}",
-            json!({"grid":summary(), "run":counts, "workers": workers,
-            "setup_ms":setup_ms, "total_ms":total_ms, "ranking":ranking, "closest":closest})
-        );
+        let mut result = json!({"grid":summary(), "run":counts, "workers": workers,
+            "setup_ms":setup_ms, "total_ms":total_ms, "ranking":ranking, "closest":closest});
+        if let Some(caption) = &caption {
+            result["caption"] = serde_json::to_value(caption)?;
+        }
+        println!("{result}");
     } else {
         println!("Sweep complete");
         print_grid();
+        if let Some(caption) = &caption {
+            caption.report();
+        }
         println!(
             "  Images      {} generated  ·  {} cached  ·  {}",
             counts.generated,

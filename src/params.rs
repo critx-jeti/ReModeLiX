@@ -7,6 +7,7 @@ use serde::{Deserialize, Serialize};
 use crate::{
     restore::Mode,
     schedule::{self, Scheduler},
+    text::MAX_PROMPT_BYTES,
     weights::{Component, Precision},
 };
 
@@ -261,7 +262,10 @@ impl Sampling {
         });
         let prompt = self.prompt.unwrap_or_default();
         ensure!(
-            prompt.len() <= 65536 && negative.as_ref().is_none_or(|p| p.len() <= 65536),
+            prompt.len() <= MAX_PROMPT_BYTES
+                && negative
+                    .as_ref()
+                    .is_none_or(|p| p.len() <= MAX_PROMPT_BYTES),
             "prompts must fit in 64 KiB"
         );
         let stride = self.cache_stride.unwrap_or(1);

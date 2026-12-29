@@ -1,4 +1,5 @@
 mod bench;
+mod caption;
 #[cfg(test)]
 mod checkpoint;
 mod dit;
@@ -50,8 +51,13 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Download or verify the Q4 checkpoint and optional Lightning adapter.
+    /// Download or verify the restoration weights, Lightning adapter or caption model.
     Setup(setup::Args),
+    /// Describe an image locally. Print the caption and optionally save it for reuse.
+    #[command(
+        after_help = "Install once: ReModeLiX setup --caption\nSave: ReModeLiX caption photo.jpg -o out/photo.caption.txt\nReuse: ReModeLiX restore photo.jpg --caption-file out/photo.caption.txt"
+    )]
+    Caption(caption::Args),
     /// Sample a clean image and restore detail from the original.
     #[command(
         after_help = "For a small change, try:\n  ReModeLiX restore photo.jpg --resolution 768 --steps 32 --denoise 0.84375"
@@ -96,6 +102,8 @@ struct Restore {
     sampling: Sampling,
     #[command(flatten)]
     restoration: RestorationArgs,
+    #[command(flatten)]
+    caption: caption::Options,
 }
 
 fn save_output(original: &RgbImage, clean: &RgbImage, recipe: Recipe, path: &Path) -> Result<()> {
@@ -111,7 +119,7 @@ fn save_output(original: &RgbImage, clean: &RgbImage, recipe: Recipe, path: &Pat
 
 fn restore(args: Restore, ui: Output) -> Result<()> {
     let started = Instant::now();
-    let g = args.sampling.resolve()?;
+    let mut g = args.sampling.resolve()?;
     let recipe = args.restoration.resolve()?;
     let output = args.output.unwrap_or_else(|| {
         let mut name = args.input.file_stem().unwrap_or_default().to_owned();
@@ -121,28 +129,28 @@ fn restore(args: Restore, ui: Output) -> Result<()> {
     let progress = ui.progress("Reading input image")?;
     let original = files::load(&args.input)?;
     let model = args.model.resolve(std::slice::from_ref(&g))?;
-    if let Some(dir) = &args.trace {
-        std::fs::create_dir(dir)
-            .with_context(|| format!("--trace needs a new directory: {}", dir.display()))?;
-    }
     let adapter = g.lightning != 0.0;
     ensure!(
         !args.model.merge_lightning || adapter,
         "--merge-lightning needs a nonzero Lightning strength"
     );
+    let input_id = files::image_id(&original);
+    let caption = args.caption.resolve(&original, &input_id, &progress)?;
+    if let Some(caption) = &caption {
+        g.prompt.clone_from(&caption.text);
+    }
+    if let Some(dir) = &args.trace {
+        std::fs::create_dir(dir)
+            .with_context(|| format!("--trace needs a new directory: {}", dir.display()))?;
+    }
     progress.stage("Loading model");
     let mut engine = Engine::load(
         &model,
         args.model.merge_lightning.then_some(g.lightning),
         None,
     )?;
-    let (clean, times) = engine.generate(
-        &original,
-        &files::image_id(&original),
-        &g,
-        args.trace.as_deref(),
-        &progress,
-    )?;
+    let (clean, times) =
+        engine.generate(&original, &input_id, &g, args.trace.as_deref(), &progress)?;
     let start = Instant::now();
     let intermediate = (args.keep_intermediate && recipe.filter.is_some())
         .then(|| files::sibling(&output, "_clean.png"));
@@ -160,13 +168,17 @@ fn restore(args: Restore, ui: Output) -> Result<()> {
     let total_ms = elapsed(started);
     drop(progress);
     if ui.json {
-        println!(
-            "{}",
-            serde_json::json!({"output": output, "generation": g, "restoration": recipe,
-            "mlx": times, "postprocess_and_save_ms": output_ms})
-        );
+        let mut summary = serde_json::json!({"output": output, "generation": g, "restoration": recipe,
+            "mlx": times, "postprocess_and_save_ms": output_ms});
+        if let Some(caption) = &caption {
+            summary["caption"] = serde_json::to_value(caption)?;
+        }
+        println!("{summary}");
     } else {
         println!("Saved         {}", output.display());
+        if let Some(caption) = &caption {
+            caption.report();
+        }
         if let Some(path) = intermediate {
             println!("  Clean       {}", path.display());
         }
@@ -189,6 +201,7 @@ fn main() -> Result<()> {
     let ui = cli.output;
     match cli.command {
         Command::Setup(args) => setup::run(args, ui),
+        Command::Caption(args) => caption::run(args, ui),
         Command::Restore(args) => restore(*args, ui),
         Command::Filter {
             input,

@@ -81,6 +81,24 @@ const ADAPTER: Asset = Asset {
     sha256: "53c69320d4163da51032f90275074028cb098556039c72b45f8dce9f0f9e34a3",
 };
 
-pub(super) fn assets(lightning: bool) -> impl Iterator<Item = &'static Asset> {
-    BASE.iter().chain(lightning.then_some(&ADAPTER))
+pub(crate) const CAPTION_SOURCE: &str = "https://huggingface.co/mlx-community/Qwen3-VL-2B-Instruct-4bit/resolve/9c4f5209e57b31f4b9dfba735de3fb983739c9cc";
+
+pub(super) const CAPTION: &[Asset] = &[
+    Asset {
+        source: CAPTION_SOURCE,
+        path: "tokenizer.json",
+        size: 11_422_654,
+        sha256: "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    },
+    Asset {
+        source: CAPTION_SOURCE,
+        path: "model.safetensors",
+        size: 1_782_040_921,
+        sha256: "4750d95a2162829e127a94e83ac350d498d02070aab216c4687da48804a06ffb",
+    },
+];
+
+pub(super) fn assets(lightning: bool, caption: bool) -> impl Iterator<Item = &'static Asset> {
+    let files = if caption { CAPTION } else { BASE };
+    files.iter().chain(lightning.then_some(&ADAPTER))
 }

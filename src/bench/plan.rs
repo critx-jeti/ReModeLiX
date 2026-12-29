@@ -10,6 +10,7 @@ use crate::{
 };
 
 type Axes = BTreeMap<String, Vec<Value>>;
+const MAX_EXPANDED_BYTES: usize = 128 * 1024 * 1024;
 
 #[derive(Default, Deserialize)]
 #[serde(default, deny_unknown_fields)]
@@ -30,6 +31,7 @@ pub(super) struct Plan {
     pub generations: Vec<Generation>,
     pub recipes: Vec<(String, Recipe)>,
     pub requested: usize,
+    caption_limit: Option<usize>,
 }
 
 // Iterate a mixed-radix counter. Do not materialize generation × restoration:
@@ -104,6 +106,7 @@ impl Plan {
         let mut recipes = Vec::new();
         let mut seen = HashSet::new();
         let mut bytes_used = 0;
+        let has_prompt = grid.sampling.contains_key("prompt");
         let n = expand(grid.sampling, |s: Sampling| {
             let g = s.resolve()?;
             if seen.insert(digest(&g)?) {
@@ -111,7 +114,7 @@ impl Plan {
                     + g.negative.as_ref().map_or(0, String::len)
                     + g.sigmas.len() * 4;
                 ensure!(
-                    bytes_used <= 128 * 1024 * 1024,
+                    bytes_used <= MAX_EXPANDED_BYTES,
                     "expanded prompts and schedules exceed 128 MiB"
                 );
                 generations.push(g);
@@ -138,10 +141,30 @@ impl Plan {
         });
         recipes.sort_by_key(|(_, r)| r.filter.map(|f| (f.mode as u8, f.sigma.to_bits(), f.order)));
         Ok(Self {
+            caption_limit: (!has_prompt)
+                .then(|| (MAX_EXPANDED_BYTES - bytes_used) / generations.len()),
             generations,
             recipes,
             requested: n * m,
         })
+    }
+
+    pub fn check_caption(&self) -> Result<usize> {
+        self.caption_limit
+            .context("choose either a sampling.prompt grid axis or a caption, not both")
+    }
+
+    // One common caption leaves the generation order and deduplication intact.
+    // Apply it before assigning persistent job IDs, never inside the worker loop.
+    pub fn apply_caption(&mut self, text: &str) -> Result<()> {
+        ensure!(
+            text.len() <= self.check_caption()?,
+            "expanded prompts and schedules exceed 128 MiB"
+        );
+        for g in &mut self.generations {
+            text.clone_into(&mut g.prompt);
+        }
+        Ok(())
     }
 
     pub fn adapter(&self, merge: bool) -> Result<(bool, Option<f32>)> {
@@ -182,6 +205,19 @@ mod tests {
             assert!(full.contains(&digest(generation)?));
         }
         assert!(quick.recipes.iter().all(|r| gentle.recipes.contains(r)));
+        Ok(())
+    }
+
+    #[test]
+    fn captions_match_explicit_prompts_without_erasing_grid_axes() -> Result<()> {
+        let mut plan = Plan::preset(Preset::Quick, None, None)?;
+        plan.apply_caption("a lake")?;
+        let explicit = Plan::preset(Preset::Quick, None, Some("a lake".into()))?;
+        assert_eq!(digest(&plan.generations)?, digest(&explicit.generations)?);
+        let mut grid = Plan::parse(br#"{"sampling":{"prompt":["","a lake"]}}"#)?;
+        assert!(grid.apply_caption("a forest").is_err());
+        assert_eq!(grid.generations[0].prompt, "");
+        assert_eq!(grid.generations[1].prompt, "a lake");
         Ok(())
     }
 

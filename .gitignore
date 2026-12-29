@@ -13,6 +13,8 @@
 *.sqlite3-wal
 ranking.jsonl
 writer.lock
+*.caption.txt
+*.caption.json
 
 # Working images
 *.[jJ][pP][gG]

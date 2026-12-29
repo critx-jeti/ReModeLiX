@@ -47,15 +47,10 @@ pub(crate) fn sibling(path: &Path, suffix: &str) -> PathBuf {
     path.with_file_name(name)
 }
 
-/// Publish only complete artifacts; an interruption may leave an unreferenced
-/// temporary file, but cannot turn a partial PNG or tensor into a cache hit.
-pub(crate) fn atomic(
-    path: &Path,
-    write: impl FnOnce(&mut tempfile::NamedTempFile) -> Result<()>,
-) -> Result<()> {
+fn temporary(path: &Path) -> Result<tempfile::NamedTempFile> {
     let dir = path.parent().context("output needs a file name")?;
     fs::create_dir_all(dir)?;
-    let mut temp = tempfile::Builder::new()
+    Ok(tempfile::Builder::new()
         .suffix(
             path.extension()
                 .and_then(|e| e.to_str())
@@ -66,11 +61,39 @@ pub(crate) fn atomic(
             Path::new(".")
         } else {
             dir
-        })?;
+        })?)
+}
+
+/// Publish only complete artifacts; an interruption may leave an unreferenced
+/// temporary file, but cannot turn a partial PNG or tensor into a cache hit.
+pub(crate) fn atomic(
+    path: &Path,
+    write: impl FnOnce(&mut tempfile::NamedTempFile) -> Result<()>,
+) -> Result<()> {
+    let mut temp = temporary(path)?;
     write(&mut temp).with_context(|| format!("writing {}", path.display()))?;
     temp.persist(path)
         .with_context(|| format!("publishing {}", path.display()))?;
     Ok(())
+}
+
+/// Repeated automation may publish the same bytes, but never overwrite an edit.
+pub(crate) fn save_once(path: &Path, bytes: &[u8]) -> Result<()> {
+    let mut temp = temporary(path)?;
+    temp.write_all(bytes)?;
+    match temp.persist_noclobber(path) {
+        Ok(_) => Ok(()),
+        Err(e) if e.error.kind() == std::io::ErrorKind::AlreadyExists => {
+            let meta = path.symlink_metadata()?;
+            ensure!(
+                meta.is_file() && meta.len() == bytes.len() as u64 && fs::read(path)? == bytes,
+                "refusing to overwrite {}; choose another path or reuse the saved caption with --caption-file",
+                path.display()
+            );
+            Ok(())
+        }
+        Err(e) => Err(e.error).with_context(|| format!("saving {}", path.display())),
+    }
 }
 
 pub(crate) fn save(image: &RgbImage, path: &Path) -> Result<()> {
